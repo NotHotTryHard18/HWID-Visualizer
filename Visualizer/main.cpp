@@ -3,6 +3,7 @@
 #include <wbemidl.h>
 #include <comdef.h>
 #include <iostream>
+#include <string>
 #pragma comment(lib, "wbemuuid.lib")
 
 void display(IWbemServices* svc, const wchar_t* title, const wchar_t* query,

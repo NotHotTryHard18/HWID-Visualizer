@@ -1,0 +1,31 @@
+name: Build HWID Visualizer
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "Visualizer/**"
+      - ".github/workflows/build.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+      - name: Compile read-only Visualizer
+        shell: cmd
+        run: |
+          if not exist output mkdir output
+          cl.exe /nologo /EHsc /std:c++17 /W3 /DUNICODE /D_UNICODE /Fe:output\HWID-Visualizer.exe Visualizer\main.cpp wbemuuid.lib
+      - name: Upload executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: HWID-Visualizer-x64
+          path: output/HWID-Visualizer.exe
+          if-no-files-found: error
